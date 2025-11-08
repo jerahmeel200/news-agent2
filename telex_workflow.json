@@ -1,0 +1,65 @@
+{
+  "name": "AI News Agent",
+  "description": "An AI agent that fetches latest news headlines and summarizes them using Google Gemini",
+  "version": "1.0.0",
+  "type": "webhook",
+  "triggers": [
+    {
+      "type": "message",
+      "condition": {
+        "operator": "contains",
+        "value": "news"
+      }
+    },
+    {
+      "type": "command",
+      "command": "/news"
+    },
+    {
+      "type": "command",
+      "command": "/summary"
+    }
+  ],
+  "webhook": {
+    "url": "https://YOUR_APP_NAME.railway.app/api/telex",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "timeout": 30000
+  },
+  "request": {
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "message": "{{message.text}}",
+      "user_id": "{{message.from.id}}",
+      "chat_id": "{{message.chat.id}}"
+    }
+  },
+  "response": {
+    "format": "json",
+    "path": "response",
+    "error_path": "error"
+  },
+  "actions": [
+    {
+      "type": "reply",
+      "text": "{{response}}",
+      "parse_mode": "Markdown"
+    }
+  ],
+  "error_handling": {
+    "on_error": "reply",
+    "error_message": "Sorry, I encountered an error. Please try again later."
+  },
+  "metadata": {
+    "author": "AI News Agent",
+    "category": "news",
+    "tags": ["news", "ai", "summarization", "gemini"]
+  }
+}
+
+
